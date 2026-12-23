@@ -9,15 +9,18 @@ linkpulse/
 ├── backend/              # FastAPI backend service / API
 ├── docs/
 │   └── uml/
-│       └── use-case.puml # Use-case diagram (PlantUML)
+│       ├── use-case.puml # Use-case diagram source (PlantUML)
+│       └── use-case.svg  # Rendered use-case diagram
 └── frontend/             # Frontend application
 ```
 
 ## Documentation
 
-### UML Diagrams
+### Use-Case Diagram
 
-- [Use-Case Diagram](docs/uml/use-case.puml) (`PlantUML`)
+![LinkPulse Use-Case Diagram](docs/uml/use-case.svg)
+
+Source: [docs/uml/use-case.puml](docs/uml/use-case.puml)
 
 ## Getting Started
 
