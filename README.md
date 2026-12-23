@@ -9,6 +9,14 @@ linkpulse/
 ├── backend/              # FastAPI backend service / API
 ├── docs/
 │   └── uml/
+│       ├── activity.puml # Activity diagram source (PlantUML)
+│       ├── activity.svg  # Rendered activity diagram
+│       ├── class.puml    # Class diagram source (PlantUML)
+│       ├── class.svg     # Rendered class diagram
+│       ├── sequence.puml # Sequence diagram source (PlantUML)
+│       ├── sequence.svg  # Rendered sequence diagram
+│       ├── state.puml    # State diagram source (PlantUML)
+│       ├── state.svg     # Rendered state diagram
 │       ├── use-case.puml # Use-case diagram source (PlantUML)
 │       └── use-case.svg  # Rendered use-case diagram
 └── frontend/             # Frontend application
@@ -21,6 +29,30 @@ linkpulse/
 ![LinkPulse Use-Case Diagram](docs/uml/use-case.svg)
 
 Source: [docs/uml/use-case.puml](docs/uml/use-case.puml)
+
+### State Diagram (Link Lifecycle)
+
+![LinkPulse State Diagram](docs/uml/state.svg)
+
+Source: [docs/uml/state.puml](docs/uml/state.puml)
+
+### Sequence Diagram (Redirect & Async Analytics)
+
+![LinkPulse Sequence Diagram](docs/uml/sequence.svg)
+
+Source: [docs/uml/sequence.puml](docs/uml/sequence.puml)
+
+### Activity Diagram (Short URL Creation & Redirection)
+
+![LinkPulse Activity Diagram](docs/uml/activity.svg)
+
+Source: [docs/uml/activity.puml](docs/uml/activity.puml)
+
+### Class Diagram (Domain Model)
+
+![LinkPulse Class Diagram](docs/uml/class.svg)
+
+Source: [docs/uml/class.puml](docs/uml/class.puml)
 
 ## Getting Started
 

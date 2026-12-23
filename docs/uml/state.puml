@@ -1,0 +1,43 @@
+@startuml state
+hide empty description
+
+[*] --> DRAFT : create link\n[URL valid AND code unique]
+
+DRAFT --> ACTIVE : publish\n[owner AND policy valid]
+DRAFT --> DELETED : delete [owner]
+
+ACTIVE --> EXPIRED_BY_DATE : tick / click\n[now >= expires_at]
+EXPIRED_BY_DATE --> ACTIVE : extend\n[new expires_at in future\nAND quota not reached]
+
+ACTIVE --> QUOTA_REACHED : click\n[click_count == max_clicks]
+QUOTA_REACHED --> ACTIVE : raise quota\n[max_clicks > click_count\nAND not date-expired]
+
+ACTIVE --> DISABLED : disable\n[owner or admin]
+DISABLED --> ACTIVE : enable\n[owner or admin\nAND policy still valid]
+
+ACTIVE --> DELETED : delete [owner or admin]
+EXPIRED_BY_DATE --> DELETED : delete [owner or admin]
+QUOTA_REACHED --> DELETED : delete [owner or admin]
+DISABLED --> DELETED : delete [owner or admin]
+
+DELETED --> [*]
+
+note right of ACTIVE
+  Only state that returns 302
+  GET /{code}:
+  - EXPIRED_BY_DATE, QUOTA_REACHED,
+    DISABLED return 410
+  - DELETED and unknown return 404
+end note
+
+note right of DELETED
+  Terminal (soft delete)
+  FORBIDDEN:
+  - DELETED to any state
+  - EXPIRED_BY_DATE or QUOTA_REACHED
+    to DISABLED directly
+  - DRAFT to EXPIRED_BY_DATE or
+    QUOTA_REACHED
+  - Reducing max_clicks below click_count
+end note
+@enduml

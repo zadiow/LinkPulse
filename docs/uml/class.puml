@@ -1,0 +1,107 @@
+@startuml class
+skinparam classAttributeIconSize 0
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum LinkStatus {
+  DRAFT
+  ACTIVE
+  EXPIRED_BY_DATE
+  QUOTA_REACHED
+  DISABLED
+  DELETED
+}
+
+enum GeoSource {
+  API
+  LOCAL_DB
+  UNKNOWN
+}
+
+class User {
+  +id: UUID
+  +email: String
+  +password_hash: String
+  +role: Role
+  +created_at: DateTime
+  --
+  +verifyPassword(plain: String): bool
+  +ownsLink(link: ShortLink): bool
+  +canManage(link: ShortLink): bool
+}
+
+class ShortLink {
+  +id: BigInt
+  +code: String
+  +original_url: String
+  +owner_id: UUID
+  +status: LinkStatus
+  +is_custom_alias: bool
+  +policy: ExpirationPolicy
+  +click_count: Int
+  +created_at: DateTime
+  +updated_at: DateTime
+  +deleted_at: Optional<DateTime>
+  --
+  +isExpiredByDate(now: DateTime): bool
+  +isQuotaReached(): bool
+  +resolveStatus(now: DateTime): LinkStatus
+  +canRedirect(now: DateTime): bool
+  +registerClick(): bool
+  +disable(): void
+  +enable(): void
+  +softDelete(): void
+}
+
+class ExpirationPolicy <<value object>> {
+  +expires_at: Optional<DateTime>
+  +max_clicks: Optional<Int>
+  --
+  +hasDateLimit(): bool
+  +hasQuota(): bool
+  +evaluate(click_count: Int, now: DateTime): LinkStatus
+}
+
+class ClickEvent {
+  +id: BigInt
+  +link_id: BigInt
+  +clicked_at: DateTime
+  +ip_hash: String
+  +browser: String
+  +os: String
+  +device_type: String
+  +country_code: String
+  +city: String
+  +referrer: String
+  +geo_source: GeoSource
+}
+
+note left of User
+  UNIQUE INDEX on email
+end note
+
+note right of ShortLink
+  UNIQUE INDEX on code (redirect hot path)
+  INDEX on owner_id (FK)
+  PARTIAL INDEX on status = ACTIVE
+  CHECK click_count >= 0
+    AND (max_clicks IS NULL OR max_clicks > 0)
+end note
+
+note bottom of ClickEvent
+  INDEX on (link_id, clicked_at)
+  (time-series GROUP BY)
+  FK link_id ON DELETE CASCADE
+  Raw IP never stored, only ip_hash
+end note
+
+User "1" --> "0..*" ShortLink : owns
+User --> Role
+ShortLink "1" *-- "1" ExpirationPolicy : embedded
+ShortLink --> LinkStatus
+ShortLink "1" --> "0..*" ClickEvent : generates
+ClickEvent --> GeoSource
+@enduml
