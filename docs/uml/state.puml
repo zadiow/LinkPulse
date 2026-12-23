@@ -1,10 +1,7 @@
 @startuml state
 hide empty description
 
-[*] --> DRAFT : create link\n[URL valid AND code unique]
-
-DRAFT --> ACTIVE : publish\n[owner AND policy valid]
-DRAFT --> DELETED : delete [owner]
+[*] --> ACTIVE : create link\n[URL valid, code unique,\nand policy valid]
 
 ACTIVE --> EXPIRED_BY_DATE : tick / click\n[now >= expires_at]
 EXPIRED_BY_DATE --> ACTIVE : extend\n[new expires_at in future\nAND quota not reached]
@@ -23,11 +20,15 @@ DISABLED --> DELETED : delete [owner or admin]
 DELETED --> [*]
 
 note right of ACTIVE
-  Only state that returns 302
+  Initial persisted state; only state
+  that returns 302.
   GET /{code}:
   - EXPIRED_BY_DATE, QUOTA_REACHED,
     DISABLED return 410
   - DELETED and unknown return 404
+  EXPIRED_BY_DATE and QUOTA_REACHED
+  are computed effective statuses
+  (resolved dynamically from policy).
 end note
 
 note right of DELETED
@@ -36,8 +37,6 @@ note right of DELETED
   - DELETED to any state
   - EXPIRED_BY_DATE or QUOTA_REACHED
     to DISABLED directly
-  - DRAFT to EXPIRED_BY_DATE or
-    QUOTA_REACHED
   - Reducing max_clicks below click_count
 end note
 @enduml

@@ -25,7 +25,7 @@ split
       stop
     endif
 
-    if (Expiration valid?\nexpires_at in future AND max_clicks > 0) then (no)
+    if (Expiration policy valid?\nif set: expires_at in future\nAND max_clicks > 0) then (no)
       :422 Invalid expiration policy;
       stop
     endif
@@ -72,13 +72,13 @@ split again
     endif
 
     if (expires_at set AND\nnow >= expires_at?) then (yes)
-      :Mark EXPIRED_BY_DATE;
+      :Resolve effective status:\nEXPIRED_BY_DATE;
       :410 Gone;
       stop
     endif
 
     if (max_clicks set AND\nclick_count >= max_clicks?) then (yes)
-      :Mark QUOTA_REACHED;
+      :Resolve effective status:\nQUOTA_REACHED;
       :410 Gone;
       stop
     endif

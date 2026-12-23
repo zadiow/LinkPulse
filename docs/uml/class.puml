@@ -65,14 +65,12 @@ enum Role {
 }
 
 enum LinkStatus {
-  DRAFT
   ACTIVE
   DISABLED
   DELETED
 }
 
 enum EffectiveStatus {
-  DRAFT
   ACTIVE
   EXPIRED_BY_DATE
   QUOTA_REACHED
@@ -102,8 +100,10 @@ note right of ShortLink
   UNIQUE INDEX on code (redirect hot path)
   INDEX on owner_id (FK)
   PARTIAL INDEX on status = ACTIVE
+    AND deleted_at IS NULL
   CHECK click_count >= 0
     AND (max_clicks IS NULL OR max_clicks > 0)
+  code remains unique after soft delete
 end note
 
 note bottom of ClickEvent
