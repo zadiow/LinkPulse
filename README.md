@@ -1,14 +1,23 @@
 # linkpulse
 
-A full-stack project organized into `backend/` and `frontend/` directories.
+A full-stack URL shortener with link expiration, click quotas, QR code generation, and analytics built with FastAPI and Supabase.
 
 ## Project Structure
 
 ```text
 linkpulse/
-├── backend/    # Backend service / API
-└── frontend/   # Frontend application
+├── backend/              # FastAPI backend service / API
+├── docs/
+│   └── uml/
+│       └── use-case.puml # Use-case diagram (PlantUML)
+└── frontend/             # Frontend application
 ```
+
+## Documentation
+
+### UML Diagrams
+
+- [Use-Case Diagram](docs/uml/use-case.puml) (`PlantUML`)
 
 ## Getting Started
 

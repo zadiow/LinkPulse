@@ -1,0 +1,54 @@
+@startuml use-case
+left to right direction
+skinparam packageStyle rectangle
+
+actor Visitor
+actor "Registered user" as User
+actor "Geolocation service" as Geo
+User --|> Visitor
+
+rectangle "LinkPulse system" {
+  usecase "Follow short link" as UC_Follow
+  usecase "Register account" as UC_Register
+  usecase "Log in" as UC_Login
+  usecase "Create short link" as UC_Create
+  usecase "Edit own link settings" as UC_Edit
+  usecase "Toggle own link status" as UC_Toggle
+  usecase "Delete own link" as UC_Delete
+  usecase "View link list" as UC_List
+  usecase "View analytics" as UC_Stats
+  usecase "Download QR Code" as UC_QR
+
+  usecase "Check link validity" as UC_Validity
+  usecase "Show 410 or 404 page" as UC_Error
+  usecase "Record click" as UC_Record
+  usecase "Parse User-Agent" as UC_Parse
+  usecase "Validate target URL" as UC_Url
+  usecase "Generate unique code" as UC_Code
+  usecase "Choose custom alias" as UC_Alias
+  usecase "Set expiry or quota" as UC_Limits
+  usecase "Filter by date range" as UC_Filter
+}
+
+Visitor --> UC_Follow
+Visitor --> UC_Register
+Visitor --> UC_Login
+User --> UC_Create
+User --> UC_Edit
+User --> UC_Toggle
+User --> UC_Delete
+User --> UC_List
+User --> UC_Stats
+User --> UC_QR
+UC_Record --> Geo
+
+UC_Follow ..> UC_Validity : <<include>>
+UC_Follow ..> UC_Record : <<include>>
+UC_Record ..> UC_Parse : <<include>>
+UC_Error ..> UC_Follow : <<extend>>\n[expired / quota / disabled / not found]
+UC_Create ..> UC_Url : <<include>>
+UC_Create ..> UC_Code : <<include>>
+UC_Alias ..> UC_Create : <<extend>>\n[alias provided]
+UC_Limits ..> UC_Create : <<extend>>\n[limits configured]
+UC_Filter ..> UC_Stats : <<extend>>\n[date range selected]
+@enduml
