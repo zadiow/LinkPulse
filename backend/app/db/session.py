@@ -14,8 +14,16 @@ class Base(DeclarativeBase):
     pass
 
 
+def normalize_async_url(url: str) -> str:
+    if url.startswith("postgres://"):
+        return "postgresql+asyncpg://" + url[len("postgres://") :]
+    if url.startswith("postgresql://"):
+        return "postgresql+asyncpg://" + url[len("postgresql://") :]
+    return url
+
+
 def make_engine(database_url: str | None = None, *, use_pgbouncer: bool = False) -> AsyncEngine:
-    url = database_url or os.environ["DATABASE_URL"]
+    url = normalize_async_url(database_url or os.environ["DATABASE_URL"])
     connect_args: dict[str, object] = {}
     if use_pgbouncer:
         # Required when using Supabase's transaction pooler (port 6543)
