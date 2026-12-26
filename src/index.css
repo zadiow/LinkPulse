@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", sans-serif;
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --color-canvas: #F5F6F0;
+  --color-ink: #141513;
+  --color-pulse: #C8FF2E;
+  --color-obsidian: #0E0F0D;
+}
+
+@layer base {
+  html {
+    background-color: #F5F6F0;
+    color: #141513;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #C8FF2E;
+    color: #141513;
+  }
+}
+
+/* Subtle editorial film grain */
+.bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Architectural grid lines */
+.bg-arch-grid {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(20, 21, 19, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 21, 19, 0.05) 1px, transparent 1px);
+}
+
+.bg-arch-grid-dark {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(245, 246, 240, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 246, 240, 0.05) 1px, transparent 1px);
+}
+
+/* Pulse ring animation */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Infinite marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom thin scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F5F6F0;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 21, 19, 0.25);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #141513;
+}
