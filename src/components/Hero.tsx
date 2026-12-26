@@ -67,7 +67,7 @@ export const Hero: React.FC<HeroProps> = ({ ready }) => {
     <section
       id="home"
       ref={sectionRef}
-      className="relative min-h-screen pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden bg-[#F5F6F0] bg-arch-grid flex flex-col justify-between"
+      className="relative min-h-screen pt-20 pb-8 md:pt-24 md:pb-10 overflow-hidden bg-[#F5F6F0] bg-arch-grid flex flex-col justify-between"
     >
       {/* Parallax Pulse Constellation Backdrop */}
       <div
@@ -126,7 +126,7 @@ export const Hero: React.FC<HeroProps> = ({ ready }) => {
 
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 md:px-10 my-auto">
         {/* Top Metadata Strip */}
-        <div className="hero-fade flex flex-wrap items-center justify-between gap-4 border-b border-[#141513]/12 pb-4 mb-10 md:mb-14">
+        <div className="hero-fade flex flex-wrap items-center justify-between gap-4 border-b border-[#141513]/12 pb-3 mb-5 md:mb-7">
           <div className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#141513]/70">
             <span className="relative flex h-2.5 w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C8FF2E] opacity-80" />
@@ -141,24 +141,24 @@ export const Hero: React.FC<HeroProps> = ({ ready }) => {
 
         {/* Main Editorial Headline */}
         <div className="max-w-5xl">
-          <h1 className="hero-headline font-display text-[clamp(3.1rem,8.4vw,7.6rem)] font-extrabold leading-[0.94] tracking-[-0.04em] text-[#141513]">
+          <h1 className="hero-headline font-display text-[clamp(2.6rem,6vw,5.4rem)] font-extrabold leading-[0.94] tracking-[-0.04em] text-[#141513]">
             <SplitText text="Every link" mode="chars" />
             <br />
             <SplitText text="has a pulse." mode="chars" />
           </h1>
 
-          <p className="hero-fade mt-7 md:mt-9 max-w-xl text-lg md:text-xl leading-relaxed text-[#141513]/75 font-normal">
+          <p className="hero-fade mt-4 md:mt-5 max-w-xl text-base md:text-lg leading-relaxed text-[#141513]/75 font-normal">
             Shorten, manage, and understand every link. One simple platform to keep everything connected.
           </p>
         </div>
 
         {/* Pure Editorial CTAs (No URL Shortener on Homepage) */}
-        <div className="hero-fade mt-10 md:mt-12 flex flex-wrap items-center gap-4">
+        <div className="hero-fade mt-6 md:mt-7 flex flex-wrap items-center gap-4">
           <MagneticButton
             type="button"
             onClick={() => navigate('/signup')}
-            cursorLabel="JOIN"
-            className="group relative inline-flex items-center gap-2.5 bg-[#141513] text-[#F5F6F0] px-7 py-4 text-sm font-semibold tracking-tight overflow-hidden"
+            
+            className="group relative inline-flex items-center gap-2.5 bg-[#141513] text-[#F5F6F0] px-6 py-3 text-sm font-semibold tracking-tight overflow-hidden"
           >
             <span className="absolute inset-0 bg-[#C8FF2E] translate-y-full transition-transform duration-300 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-0" />
             <span className="relative z-10 flex items-center gap-2 transition-colors duration-300 group-hover:text-[#141513]">
@@ -170,8 +170,8 @@ export const Hero: React.FC<HeroProps> = ({ ready }) => {
           <button
             type="button"
             onClick={() => document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' })}
-            data-cursor="SCROLL"
-            className="inline-flex items-center gap-2 px-6 py-4 border border-[#141513]/25 text-sm font-medium text-[#141513] hover:border-[#141513] hover:bg-[#141513]/[0.03] transition-colors"
+            
+            className="inline-flex items-center gap-2 px-6 py-3 border border-[#141513]/25 text-sm font-medium text-[#141513] hover:border-[#141513] hover:bg-[#141513]/[0.03] transition-colors"
           >
             <span>Explore How It Works</span>
             <ArrowDownRight className="w-4 h-4" />
@@ -179,7 +179,7 @@ export const Hero: React.FC<HeroProps> = ({ ready }) => {
         </div>
 
         {/* Bottom Live Telemetry Strip */}
-        <div className="hero-fade mt-16 md:mt-24 pt-6 border-t border-[#141513]/12 grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="hero-fade mt-8 md:mt-10 pt-4 border-t border-[#141513]/12 grid grid-cols-2 md:grid-cols-4 gap-5">
           {[
             { label: 'PULSE LATENCY', value: '11.4 ms' },
             { label: 'LINKS ROUTED / DAY', value: '142.8 M' },

@@ -52,7 +52,7 @@ export const Navbar: React.FC = () => {
           <Link
             to="/"
             onClick={() => handleNavClick('#home')}
-            data-cursor="HOME"
+          
             className="relative z-10 flex items-center"
           >
             <LinkPulseLogo variant="dark" className="text-2xl md:text-[26px]" />
@@ -68,7 +68,7 @@ export const Navbar: React.FC = () => {
                   e.preventDefault();
                   handleNavClick(item.href);
                 }}
-                data-cursor="JUMP"
+                
                 className="group relative overflow-hidden h-5 flex items-center font-medium text-sm tracking-[-0.01em] text-[#141513]"
               >
                 <span className="inline-block transition-transform duration-300 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full">
@@ -86,7 +86,7 @@ export const Navbar: React.FC = () => {
           <div className="hidden md:flex items-center gap-3">
             <Link
               to="/login"
-              data-cursor="LOGIN"
+              
               className="group relative overflow-hidden px-4 py-2 text-sm font-medium text-[#141513]/80 hover:text-[#141513] transition-colors"
             >
               <span>Login</span>
@@ -95,7 +95,7 @@ export const Navbar: React.FC = () => {
             <MagneticButton
               type="button"
               onClick={() => navigate('/signup')}
-              cursorLabel="START"
+              
               className="group relative inline-flex items-center gap-2 bg-[#141513] text-[#F5F6F0] px-5 py-2.5 text-sm font-medium tracking-tight overflow-hidden transition-colors hover:bg-[#141513]"
             >
               <span className="absolute inset-0 bg-[#C8FF2E] translate-y-full transition-transform duration-300 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-0" />

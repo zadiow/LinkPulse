@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { LinksProvider } from './context/LinksContext';
+import { CustomCursor } from './components/CustomCursor';
 import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
 import { SignupPage } from './pages/SignupPage';
@@ -30,6 +31,7 @@ const PublicAuthRoute: React.FC<{ children: React.ReactNode }> = ({ children }) 
 export function App() {
   return (
     <AuthProvider>
+      <CustomCursor />
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<HomePage />} />

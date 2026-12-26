@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { CustomCursor } from '../components/CustomCursor';
 import { Preloader } from '../components/Preloader';
 import { Navbar } from '../components/Navbar';
 import { Hero } from '../components/Hero';
@@ -12,8 +11,6 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="relative min-h-screen bg-[#F5F6F0] text-[#141513] bg-grain">
-      <CustomCursor />
-
       {!preloaderDone && <Preloader onComplete={() => setPreloaderDone(true)} />}
 
       <Navbar />

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring, useTransform } from 'framer-motion';
 import { Activity, Globe, QrCode, Sliders, Zap } from 'lucide-react';
 import { SplitText } from './SplitText';
 
@@ -18,19 +18,10 @@ interface FeatureItem {
 }
 
 const FEATURES: FeatureItem[] = [
-  {
-    id: 'instant',
-    num: '01',
-    title: 'Instant URL shortening',
-    tag: 'SUB-12MS EDGE',
-    description:
-      'Distributed anycast routing compresses any destination URL in milliseconds with zero cold starts and instant global propagation.',
-    metric: '11.4ms avg resolution',
-    icon: <Zap className="w-5 h-5" />,
-  },
+  
   {
     id: 'custom',
-    num: '02',
+    num: '01',
     title: 'Custom short links',
     tag: 'BRANDED SLUGS',
     description:
@@ -40,7 +31,7 @@ const FEATURES: FeatureItem[] = [
   },
   {
     id: 'qr',
-    num: '03',
+    num: '02',
     title: 'QR code generation',
     tag: 'VECTOR MATRIX',
     description:
@@ -50,7 +41,7 @@ const FEATURES: FeatureItem[] = [
   },
   {
     id: 'management',
-    num: '04',
+    num: '03',
     title: 'Link management',
     tag: 'LIFECYCLE CONTROL',
     description:
@@ -60,7 +51,7 @@ const FEATURES: FeatureItem[] = [
   },
   {
     id: 'analytics',
-    num: '05',
+    num: '04',
     title: 'Click analytics',
     tag: 'LIVE TELEMETRY',
     description:
@@ -72,7 +63,19 @@ const FEATURES: FeatureItem[] = [
 
 export const Features: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
+  const featListRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
+
+  const { scrollYProgress } = useScroll({
+    target: featListRef,
+    offset: ['start 70%', 'end 40%'],
+  });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 24,
+    mass: 0.6,
+  });
+  const cardY = useTransform(smoothProgress, [0, 0.5, 1], [14, 0, -14]);
   const [customSlug, setCustomSlug] = useState('summer-drop');
   const [linkRules, setLinkRules] = useState({
     geoRouting: true,
@@ -113,6 +116,15 @@ export const Features: React.FC = () => {
           },
         }
       );
+      gsap.utils.toArray<HTMLElement>('.feat-row').forEach((row, idx) => {
+        ScrollTrigger.create({
+          trigger: row,
+          start: 'top 55%',
+          end: 'bottom 55%',
+          onEnter: () => setActiveIdx(idx),
+          onEnterBack: () => setActiveIdx(idx),
+        });
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -124,16 +136,16 @@ export const Features: React.FC = () => {
     <section
       id="features"
       ref={sectionRef}
-      className="relative py-24 md:py-36 px-5 md:px-10 bg-[#F5F6F0] text-[#141513]"
+      className="relative py-16 md:py-22 px-5 md:px-10 bg-[#F5F6F0] text-[#141513]"
     >
       <div className="mx-auto max-w-[1440px]">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#141513]/15 pb-8 mb-14 md:mb-20">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#141513]/15 pb-6 mb-10 md:mb-12">
           <div>
-            <span className="font-mono text-xs tracking-[0.18em] uppercase text-[#141513]/55 block mb-4">
+            <span className="font-mono text-xs tracking-[0.18em] uppercase text-[#141513]/55 block mb-3">
               03 // CAPABILITIES
             </span>
-            <h2 className="feat-heading font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[0.98]">
+            <h2 className="feat-heading font-display text-4xl sm:text-5xl font-bold tracking-tight leading-[0.98]">
               <SplitText text="Built for velocity." mode="words" />
             </h2>
           </div>
@@ -145,7 +157,10 @@ export const Features: React.FC = () => {
         {/* Asymmetric Split: Editorial Index (Left) + Sticky Interactive Stage (Right) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Editorial Feature Index */}
-          <div className="feat-list lg:col-span-7 divide-y divide-[#141513]/15 border-t border-b border-[#141513]/15">
+          <div
+            ref={featListRef}
+            className="feat-list lg:col-span-7 divide-y divide-[#141513]/15 border-t border-b border-[#141513]/15"
+          >
             {FEATURES.map((feat, idx) => {
               const isActive = idx === activeIdx;
               return (
@@ -153,8 +168,8 @@ export const Features: React.FC = () => {
                   key={feat.id}
                   onMouseEnter={() => setActiveIdx(idx)}
                   onClick={() => setActiveIdx(idx)}
-                  data-cursor="INSPECT"
-                  className={`feat-row group cursor-pointer py-7 md:py-9 transition-colors duration-300 ${
+                  
+                  className={`feat-row group cursor-pointer py-5 md:py-6 transition-colors duration-300 ${
                     isActive ? 'bg-[#141513]/[0.025]' : 'hover:bg-[#141513]/[0.015]'
                   }`}
                 >
@@ -204,8 +219,15 @@ export const Features: React.FC = () => {
           </div>
 
           {/* Sticky Interactive Micro-Visualizer */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <div className="bg-[#0E0F0D] text-[#F5F6F0] p-6 md:p-8 border border-[#141513] min-h-[400px] flex flex-col justify-between relative overflow-hidden">
+          <div className="lg:col-span-5 lg:sticky lg:top-24">
+            <motion.div
+              style={{ y: cardY }}
+              className="bg-[#0E0F0D] text-[#F5F6F0] p-6 md:p-7 border border-[#141513] min-h-[340px] flex flex-col justify-between relative overflow-hidden will-change-transform"
+            >
+              <motion.div
+                style={{ scaleX: smoothProgress }}
+                className="absolute top-0 left-0 right-0 h-[2px] bg-[#C8FF2E] origin-left"
+              />
               <div className="flex items-center justify-between border-b border-[#F5F6F0]/12 pb-4">
                 <div className="flex items-center gap-2 font-mono text-[11px] text-[#C8FF2E] tracking-[0.16em]">
                   <span className="h-2 w-2 rounded-full bg-[#C8FF2E]" />
@@ -379,7 +401,7 @@ export const Features: React.FC = () => {
                 <span>LINKPULSE ENGINE</span>
                 <span>INTERACTIVE PREVIEW</span>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>

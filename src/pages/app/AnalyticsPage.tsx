@@ -38,25 +38,28 @@ export const AnalyticsPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="border-b border-[#141513]/15 pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#141513]">
+          <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#141513]/55 block mb-2">
+            04 // LIVE TELEMETRY
+          </span>
+          <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141513]">
             Analytics
           </h1>
-          <p className="text-sm text-[#141513]/60 mt-1">
+          <p className="text-sm text-[#141513]/65 mt-1">
             Monitor click velocity, top-performing links, and recent activity.
           </p>
         </div>
-        <span className="font-mono text-[11px] px-2.5 py-1 bg-[#FFFFFF] border border-[#141513]/12 rounded-md text-[#141513]/60">
-          DEMO TELEMETRY + LIVE WORKSPACE COUNTS
+        <span className="font-mono text-[11px] px-3 py-1 bg-[#0E0F0D] text-[#C8FF2E] tracking-[0.12em]">
+          DEMO TELEMETRY + LIVE COUNTS
         </span>
       </div>
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-[#FFFFFF] border border-[#141513]/12 rounded-lg p-5">
-          <div className="flex items-center justify-between text-[#141513]/55">
-            <span className="font-mono text-[11px] uppercase tracking-[0.12em]">Total Clicks</span>
+        <div className="bg-[#0E0F0D] text-[#F5F6F0] border border-[#141513] p-5">
+          <div className="flex items-center justify-between text-[#C8FF2E]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em]">Total Clicks</span>
             <MousePointerClick className="w-4 h-4" />
           </div>
           <div className="font-display text-3xl font-bold mt-2">
@@ -64,17 +67,17 @@ export const AnalyticsPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="bg-[#FFFFFF] border border-[#141513]/12 rounded-lg p-5">
+        <div className="bg-[#FFFFFF]/85 border border-[#141513]/20 p-5">
           <div className="flex items-center justify-between text-[#141513]/55">
-            <span className="font-mono text-[11px] uppercase tracking-[0.12em]">Active Links</span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em]">Active Links</span>
             <Link2 className="w-4 h-4" />
           </div>
           <div className="font-display text-3xl font-bold mt-2">{links.length}</div>
         </div>
 
-        <div className="bg-[#FFFFFF] border border-[#141513]/12 rounded-lg p-5">
+        <div className="bg-[#FFFFFF]/85 border border-[#141513]/20 p-5">
           <div className="flex items-center justify-between text-[#141513]/55">
-            <span className="font-mono text-[11px] uppercase tracking-[0.12em]">Avg. Clicks / Link</span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em]">Avg. Clicks / Link</span>
             <TrendingUp className="w-4 h-4" />
           </div>
           <div className="font-display text-3xl font-bold mt-2">
@@ -84,26 +87,26 @@ export const AnalyticsPage: React.FC = () => {
       </div>
 
       {/* Click Activity Chart */}
-      <div className="bg-[#FFFFFF] border border-[#141513]/12 rounded-lg p-6">
+      <div className="bg-[#FFFFFF]/85 border border-[#141513]/20 p-6">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h2 className="font-display text-lg font-semibold text-[#141513]">
+            <h2 className="font-display text-lg font-bold tracking-tight text-[#141513]">
               Click activity over time
             </h2>
             <p className="font-mono text-[11px] text-[#141513]/50 mt-0.5">
               Sample time-series distribution
             </p>
           </div>
-          <div className="flex items-center gap-1 bg-[#F7F8F4] p-1 rounded-md border border-[#141513]/10">
+          <div className="flex items-center gap-1 bg-[#F5F6F0] p-1 border border-[#141513]/20">
             {(['7D', '30D'] as const).map((tab) => (
               <button
                 key={tab}
                 type="button"
                 onClick={() => setRange(tab)}
-                className={`px-3 py-1 rounded-sm font-mono text-xs transition-colors ${
+                className={`px-3 py-1 font-mono text-xs transition-colors cursor-pointer ${
                   range === tab
-                    ? 'bg-[#141513] text-[#F5F6F0]'
-                    : 'text-[#141513]/60 hover:text-[#141513]'
+                    ? 'bg-[#0E0F0D] text-[#C8FF2E] font-semibold'
+                    : 'text-[#141513]/65 hover:text-[#141513]'
                 }`}
               >
                 {tab}
@@ -112,17 +115,17 @@ export const AnalyticsPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="h-52 flex items-end gap-3 sm:gap-5 pt-4 border-b border-[#141513]/10 pb-2">
+        <div className="h-52 flex items-end gap-3 sm:gap-5 pt-4 border-b border-[#141513]/15 pb-2">
           {series.map((point) => {
             const heightPct = Math.round((point.clicks / maxClicks) * 100);
             return (
               <div key={point.label} className="flex-1 h-full flex flex-col justify-end items-center gap-2 group">
-                <span className="font-mono text-[10px] text-[#141513]/60 opacity-0 group-hover:opacity-100 transition-opacity">
+                <span className="font-mono text-[10px] text-[#141513]/70 opacity-0 group-hover:opacity-100 transition-opacity">
                   {point.clicks}
                 </span>
                 <div
                   style={{ height: `${heightPct}%` }}
-                  className="w-full max-w-[48px] bg-[#141513] group-hover:bg-[#C8FF2E] transition-colors rounded-t-sm"
+                  className="w-full max-w-[48px] bg-[#141513] group-hover:bg-[#C8FF2E] transition-colors"
                 />
               </div>
             );
@@ -139,15 +142,15 @@ export const AnalyticsPage: React.FC = () => {
 
       {/* Top Performing Links + Recent Activity */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 bg-[#FFFFFF] border border-[#141513]/12 rounded-lg overflow-hidden">
-          <div className="px-6 py-4 border-b border-[#141513]/10">
-            <h2 className="font-display text-lg font-semibold text-[#141513]">
+        <div className="lg:col-span-7 bg-[#FFFFFF]/85 border border-[#141513]/20 overflow-hidden">
+          <div className="px-6 py-4 border-b border-[#141513]/15">
+            <h2 className="font-display text-lg font-bold tracking-tight text-[#141513]">
               Top-performing links
             </h2>
           </div>
-          <div className="divide-y divide-[#141513]/10">
+          <div className="divide-y divide-[#141513]/15">
             {topLinks.map((link, idx) => (
-              <div key={link.id} className="px-6 py-3.5 flex items-center justify-between gap-4">
+              <div key={link.id} className="px-6 py-3.5 flex items-center justify-between gap-4 hover:bg-[#141513]/[0.025] transition-colors">
                 <div className="flex items-center gap-3 min-w-0">
                   <span className="font-mono text-xs text-[#141513]/40 w-5">0{idx + 1}</span>
                   <div className="min-w-0">
@@ -159,7 +162,7 @@ export const AnalyticsPage: React.FC = () => {
                     </div>
                   </div>
                 </div>
-                <span className="font-mono text-xs font-semibold text-[#141513] shrink-0">
+                <span className="font-mono text-xs font-semibold text-[#141513] shrink-0 tabular-nums">
                   {link.clicks.toLocaleString()} clicks
                 </span>
               </div>
@@ -167,25 +170,25 @@ export const AnalyticsPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="lg:col-span-5 bg-[#FFFFFF] border border-[#141513]/12 rounded-lg overflow-hidden">
-          <div className="px-6 py-4 border-b border-[#141513]/10 flex items-center justify-between">
-            <h2 className="font-display text-lg font-semibold text-[#141513]">
+        <div className="lg:col-span-5 bg-[#0E0F0D] text-[#F5F6F0] border border-[#141513] overflow-hidden">
+          <div className="px-6 py-4 border-b border-[#F5F6F0]/12 flex items-center justify-between">
+            <h2 className="font-display text-lg font-bold tracking-tight text-[#F5F6F0]">
               Recent activity
             </h2>
-            <Activity className="w-4 h-4 text-[#141513]/50" />
+            <Activity className="w-4 h-4 text-[#C8FF2E]" />
           </div>
-          <div className="divide-y divide-[#141513]/10">
+          <div className="divide-y divide-[#F5F6F0]/10">
             {MOCK_RECENT_ACTIVITY.map((event) => (
               <div key={event.id} className="px-6 py-3.5 flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <div className="font-mono text-xs font-semibold text-[#141513]">
+                  <div className="font-mono text-xs font-semibold text-[#C8FF2E]">
                     {event.link}
                   </div>
-                  <div className="text-xs text-[#141513]/55 mt-0.5">
+                  <div className="text-xs text-[#F5F6F0]/55 mt-0.5">
                     {event.location} • {event.device}
                   </div>
                 </div>
-                <span className="font-mono text-[11px] text-[#141513]/45 shrink-0">
+                <span className="font-mono text-[11px] text-[#F5F6F0]/45 shrink-0">
                   {event.time}
                 </span>
               </div>

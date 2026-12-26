@@ -63,7 +63,7 @@ export const CustomCursor: React.FC = () => {
           className={`flex items-center justify-center rounded-full transition-all duration-300 ease-out ${
             label
               ? 'h-8 px-3.5 bg-[#C8FF2E] text-[#141513] shadow-[0_0_24px_rgba(200,255,46,0.45)]'
-              : 'h-8 w-8 border border-[#141513]/30 bg-transparent backdrop-invert-[0.04]'
+              : 'h-8 w-8 border border-[#141513]/30 ring-1 ring-[#F5F6F0]/25 bg-transparent backdrop-invert-[0.04]'
           }`}
         >
           {label && (

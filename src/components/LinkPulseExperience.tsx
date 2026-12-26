@@ -10,7 +10,9 @@ export const LinkPulseExperience: React.FC = () => {
   const trackRef = useRef<HTMLDivElement>(null);
   const conduitLineRef = useRef<SVGLineElement>(null);
   const coreRingRef = useRef<SVGCircleElement>(null);
-  const [progress, setProgress] = useState(0);
+  const progressRef = useRef<HTMLSpanElement>(null);
+  const lastStageRef = useRef<number>(1);
+  const [activeStage, setActiveStage] = useState(1);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -20,12 +22,19 @@ export const LinkPulseExperience: React.FC = () => {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top top',
-            end: '+=1800',
-            pin: true,
-            scrub: 0.8,
+            start: 'top 10%',
+            end: 'bottom bottom',
+            scrub: 0.5,
             onUpdate: (self) => {
-              setProgress(Math.round(self.progress * 100));
+              const pct = Math.round(self.progress * 100);
+              if (progressRef.current) {
+                progressRef.current.textContent = `${String(pct).padStart(3, '0')}%`;
+              }
+              const nextStage = pct < 34 ? 1 : pct < 68 ? 2 : 3;
+              if (nextStage !== lastStageRef.current) {
+                lastStageRef.current = nextStage;
+                setActiveStage(nextStage);
+              }
             },
           },
         });
@@ -88,16 +97,15 @@ export const LinkPulseExperience: React.FC = () => {
     return () => ctx.revert();
   }, []);
 
-  const activeStage = progress < 34 ? 1 : progress < 68 ? 2 : 3;
-
   return (
     <section
       id="about"
       ref={sectionRef}
-      className="relative min-h-screen bg-[#0E0F0D] text-[#F5F6F0] bg-arch-grid-dark overflow-hidden flex flex-col justify-between py-16 md:py-20 px-5 md:px-10"
+      className="relative bg-[#0E0F0D] text-[#F5F6F0] bg-arch-grid-dark lg:h-[190vh]"
     >
+      <div className="lg:sticky lg:top-0 lg:h-screen min-h-screen flex flex-col justify-between pt-20 pb-8 md:pt-24 md:pb-10 px-5 md:px-10 overflow-hidden">
       {/* Top Editorial Bar */}
-      <div className="mx-auto w-full max-w-[1440px] flex flex-wrap items-center justify-between gap-4 border-b border-[#F5F6F0]/12 pb-5">
+      <div className="mx-auto w-full max-w-[1440px] flex flex-wrap items-center justify-between gap-4 border-b border-[#F5F6F0]/12 pb-3.5">
         <div className="flex items-center gap-3">
           <span className="font-mono text-xs text-[#C8FF2E] tracking-[0.18em] uppercase">
             02 // THE LINKPULSE EXPERIENCE
@@ -105,16 +113,16 @@ export const LinkPulseExperience: React.FC = () => {
         </div>
         <div className="flex items-center gap-4 font-mono text-xs text-[#F5F6F0]/55">
           <span>SIGNAL COMPRESSION</span>
-          <span className="text-[#C8FF2E] tabular-nums font-semibold">
-            {String(progress).padStart(3, '0')}%
+          <span ref={progressRef} className="text-[#C8FF2E] tabular-nums font-semibold">
+            000%
           </span>
         </div>
       </div>
 
       {/* Center Kinetic Transformation Stage */}
-      <div ref={trackRef} className="mx-auto w-full max-w-[1440px] my-auto py-12">
-        <div className="mb-10 md:mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <h2 className="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[0.98] max-w-2xl">
+      <div ref={trackRef} className="mx-auto w-full max-w-[1440px] my-auto py-4 md:py-6">
+        <div className="mb-6 md:mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-[0.98] max-w-2xl">
             From sprawling noise to a{' '}
             <span className="text-[#C8FF2E]">living signal.</span>
           </h2>
@@ -128,7 +136,7 @@ export const LinkPulseExperience: React.FC = () => {
           <svg
             aria-hidden="true"
             viewBox="0 0 1200 120"
-            className="hidden lg:block w-full h-24 overflow-visible mb-[-48px]"
+            className="hidden lg:block w-full h-16 overflow-visible mb-[-32px]"
           >
             <line
               x1="40"
@@ -155,7 +163,7 @@ export const LinkPulseExperience: React.FC = () => {
           {/* 3-Stage Spatial Sequence */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
             {/* STAGE 1: LONG URL */}
-            <div className="exp-long-url exp-mobile-stage lg:col-span-4 border border-[#F5F6F0]/15 bg-[#151714] p-6 relative">
+            <div className="exp-long-url exp-mobile-stage lg:col-span-4 border border-[#F5F6F0]/15 bg-[#151714] p-5 relative">
               <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-[#F5F6F0]/45 mb-4">
                 <span>INPUT // RAW LONG URL</span>
                 <span>118 CHARS</span>
@@ -173,8 +181,8 @@ export const LinkPulseExperience: React.FC = () => {
             </div>
 
             {/* STAGE 2: LINKPULSE CORE */}
-            <div className="exp-core exp-mobile-stage lg:col-span-4 flex flex-col items-center justify-center py-4 relative">
-              <div className="relative w-48 h-48 md:w-56 md:h-56 flex items-center justify-center">
+            <div className="exp-core exp-mobile-stage lg:col-span-4 flex flex-col items-center justify-center py-2 relative">
+              <div className="relative w-36 h-36 md:w-44 md:h-44 flex items-center justify-center">
                 <svg viewBox="0 0 200 200" className="absolute inset-0 w-full h-full -rotate-90">
                   <circle
                     cx="100"
@@ -210,7 +218,7 @@ export const LinkPulseExperience: React.FC = () => {
             </div>
 
             {/* STAGE 3: SHORT URL */}
-            <div className="exp-short-url exp-mobile-stage lg:col-span-4 border border-[#C8FF2E]/50 bg-[#151714] p-6 relative shadow-[0_0_50px_rgba(200,255,46,0.08)]">
+            <div className="exp-short-url exp-mobile-stage lg:col-span-4 border border-[#C8FF2E]/50 bg-[#151714] p-5 relative shadow-[0_0_50px_rgba(200,255,46,0.08)]">
               <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-[#C8FF2E] mb-4">
                 <span>OUTPUT // PULSE LINK</span>
                 <span>16 CHARS</span>
@@ -236,7 +244,7 @@ export const LinkPulseExperience: React.FC = () => {
       </div>
 
       {/* Bottom Stage Indicator */}
-      <div className="mx-auto w-full max-w-[1440px] border-t border-[#F5F6F0]/12 pt-5 flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
+      <div className="mx-auto w-full max-w-[1440px] border-t border-[#F5F6F0]/12 pt-4 flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
         <div className="flex items-center gap-6">
           {[
             { id: 1, label: '01 INGEST' },
@@ -254,6 +262,7 @@ export const LinkPulseExperience: React.FC = () => {
           ))}
         </div>
         <span className="text-[#F5F6F0]/45">94.2% CHARACTER REDUCTION</span>
+      </div>
       </div>
     </section>
   );

@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { LinkPulseLogo } from '../LinkPulseLogo';
+import { MagneticButton } from '../MagneticButton';
 import { useAuth } from '../../context/AuthContext';
 
 const SIDEBAR_ITEMS = [
@@ -46,7 +47,7 @@ export const DashboardLayout: React.FC = () => {
   const renderSidebarContent = () => (
     <div className="flex flex-col h-full justify-between py-6 px-4">
       <div>
-        <div className="px-3 pb-6 border-b border-[#141513]/10 flex items-center justify-between">
+        <div className="px-2 pb-5 border-b border-[#141513]/15 flex items-center justify-between">
           <NavLink to="/app/shortener" onClick={() => setSidebarOpen(false)}>
             <LinkPulseLogo variant="dark" className="text-2xl" showPulseRing={false} />
           </NavLink>
@@ -60,26 +61,36 @@ export const DashboardLayout: React.FC = () => {
           </button>
         </div>
 
-        <nav className="mt-6 space-y-1.5" aria-label="Dashboard Navigation">
-          {SIDEBAR_ITEMS.map((item) => {
+        <div className="px-2 pt-5 pb-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#141513]/45">
+          WORKSPACE // MODULES
+        </div>
+
+        <nav className="mt-1 space-y-1" aria-label="Dashboard Navigation">
+          {SIDEBAR_ITEMS.map((item, idx) => {
             const Icon = item.icon;
             return (
               <NavLink
                 key={item.to}
                 to={item.to}
                 onClick={() => setSidebarOpen(false)}
+                data-cursor="OPEN"
                 className={({ isActive }) =>
-                  `flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium rounded-md transition-colors ${
+                  `group flex items-center justify-between px-3.5 py-3 text-sm font-medium border transition-all duration-200 ${
                     isActive
-                      ? 'bg-[#141513] text-[#F5F6F0]'
-                      : 'text-[#141513]/70 hover:bg-[#141513]/[0.05] hover:text-[#141513]'
+                      ? 'bg-[#0E0F0D] text-[#F5F6F0] border-[#141513]'
+                      : 'border-transparent text-[#141513]/70 hover:border-[#141513]/20 hover:bg-[#141513]/[0.03] hover:text-[#141513]'
                   }`
                 }
               >
                 {({ isActive }) => (
                   <>
-                    <Icon className={`w-4 h-4 ${isActive ? 'text-[#C8FF2E]' : 'text-[#141513]/55'}`} />
-                    <span>{item.label}</span>
+                    <span className="flex items-center gap-3">
+                      <Icon className={`w-4 h-4 ${isActive ? 'text-[#C8FF2E]' : 'text-[#141513]/55 group-hover:text-[#141513]'}`} />
+                      <span className="tracking-tight">{item.label}</span>
+                    </span>
+                    <span className={`font-mono text-[10px] ${isActive ? 'text-[#C8FF2E]' : 'text-[#141513]/35'}`}>
+                      0{idx + 1}
+                    </span>
                   </>
                 )}
               </NavLink>
@@ -88,19 +99,22 @@ export const DashboardLayout: React.FC = () => {
         </nav>
       </div>
 
-      <div className="px-3 pt-4 border-t border-[#141513]/10">
-        <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#141513]/45">
-          <span className="h-2 w-2 rounded-full bg-[#C8FF2E]" />
-          <span>FREE WORKSPACE</span>
+      <div className="px-3 pt-4 border-t border-[#141513]/15">
+        <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#141513]/60">
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C8FF2E] opacity-80" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#C8FF2E] ring-1 ring-[#141513]/30" />
+          </span>
+          <span>PULSE // FREE TIER</span>
         </div>
       </div>
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-[#F7F8F4] text-[#141513] flex">
+    <div className="min-h-screen bg-[#F5F6F0] text-[#141513] bg-grain bg-arch-grid flex">
       {/* Desktop Left Sidebar */}
-      <aside className="hidden lg:block w-60 shrink-0 bg-[#FFFFFF] border-r border-[#141513]/10 sticky top-0 h-screen">
+      <aside className="hidden lg:block w-64 shrink-0 bg-[#F5F6F0] border-r border-[#141513]/15 sticky top-0 h-screen">
         {renderSidebarContent()}
       </aside>
 
@@ -108,10 +122,10 @@ export const DashboardLayout: React.FC = () => {
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-[#0E0F0D]/50"
+            className="fixed inset-0 bg-[#0E0F0D]/60 backdrop-blur-xs"
             onClick={() => setSidebarOpen(false)}
           />
-          <aside className="relative z-10 w-64 bg-[#FFFFFF] h-full border-r border-[#141513]/10">
+          <aside className="relative z-10 w-64 bg-[#F5F6F0] h-full border-r border-[#141513]/20">
             {renderSidebarContent()}
           </aside>
         </div>
@@ -120,45 +134,45 @@ export const DashboardLayout: React.FC = () => {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Bar */}
-        <header className="sticky top-0 z-30 bg-[#FFFFFF]/90 backdrop-blur-md border-b border-[#141513]/10 px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 bg-[#F5F6F0]/90 backdrop-blur-md border-b border-[#141513]/15 px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 flex-1 max-w-md">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open sidebar"
-              className="lg:hidden p-2 border border-[#141513]/15 rounded-md text-[#141513]"
+              className="lg:hidden p-2 border border-[#141513]/20 text-[#141513] hover:bg-[#141513] hover:text-[#C8FF2E] transition-colors"
             >
               <Menu className="w-4 h-4" />
             </button>
 
             <form onSubmit={handleSearchSubmit} className="relative flex-1">
-              <Search className="w-4 h-4 text-[#141513]/40 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-[#141513]/45 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search links..."
                 aria-label="Search links"
-                className="w-full pl-9 pr-3 py-2 bg-[#F7F8F4] border border-[#141513]/12 rounded-md text-sm text-[#141513] placeholder:text-[#141513]/40 focus:outline-none focus:border-[#141513]/40"
+                className="w-full pl-9 pr-3 py-2 bg-[#FFFFFF]/70 border border-[#141513]/15 text-sm font-mono text-[#141513] placeholder:text-[#141513]/40 focus:outline-none focus:border-[#141513] focus:bg-[#FFFFFF] transition-colors"
               />
             </form>
           </div>
 
           {/* Account Dropdown */}
           <div className="relative">
-            <button
+            <MagneticButton
               type="button"
               onClick={() => setAccountOpen((prev) => !prev)}
-              className="flex items-center gap-2.5 py-1.5 px-2.5 rounded-md hover:bg-[#141513]/[0.04] transition-colors"
+              className="flex items-center gap-2.5 py-1.5 px-2.5 border border-[#141513]/15 bg-[#FFFFFF]/70 hover:border-[#141513] transition-colors"
             >
-              <div className="w-8 h-8 rounded-full bg-[#141513] text-[#C8FF2E] font-mono text-xs font-semibold flex items-center justify-center">
+              <div className="w-7 h-7 bg-[#0E0F0D] text-[#C8FF2E] font-mono text-xs font-semibold flex items-center justify-center">
                 {initials}
               </div>
               <span className="hidden sm:inline text-sm font-medium text-[#141513]">
                 {fullName}
               </span>
-              <ChevronDown className="w-4 h-4 text-[#141513]/50" />
-            </button>
+              <ChevronDown className="w-4 h-4 text-[#141513]/55" />
+            </MagneticButton>
 
             {accountOpen && (
               <>
@@ -166,8 +180,8 @@ export const DashboardLayout: React.FC = () => {
                   className="fixed inset-0 z-10"
                   onClick={() => setAccountOpen(false)}
                 />
-                <div className="absolute right-0 mt-2 w-56 bg-[#FFFFFF] border border-[#141513]/15 rounded-md shadow-lg py-1.5 z-20">
-                  <div className="px-4 py-2.5 border-b border-[#141513]/10">
+                <div className="absolute right-0 mt-2 w-56 bg-[#F5F6F0] border border-[#141513] shadow-[4px_4px_0px_#141513] py-1.5 z-20">
+                  <div className="px-4 py-2.5 border-b border-[#141513]/15">
                     <div className="text-sm font-semibold text-[#141513] truncate">
                       {fullName}
                     </div>
@@ -178,7 +192,7 @@ export const DashboardLayout: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="w-full px-4 py-2.5 text-left text-sm text-red-600 hover:bg-red-50 flex items-center gap-2 transition-colors"
+                    className="w-full px-4 py-2.5 text-left font-mono text-xs uppercase tracking-[0.12em] text-red-600 hover:bg-[#141513] hover:text-[#C8FF2E] flex items-center gap-2 transition-colors"
                   >
                     <LogOut className="w-4 h-4" />
                     <span>Log out</span>

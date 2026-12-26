@@ -39,43 +39,46 @@ export const LinksPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="border-b border-[#141513]/15 pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#141513]">
+          <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#141513]/55 block mb-2">
+            02 // LINK REGISTRY
+          </span>
+          <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141513]">
             Links
           </h1>
-          <p className="text-sm text-[#141513]/60 mt-1">
+          <p className="text-sm text-[#141513]/65 mt-1">
             View, search, copy, and manage all your shortened URLs.
           </p>
         </div>
-        <div className="font-mono text-xs text-[#141513]/60">
-          Showing {filtered.length} of {links.length} links
+        <div className="font-mono text-xs px-2.5 py-1 bg-[#0E0F0D] text-[#C8FF2E]">
+          {filtered.length} / {links.length} ACTIVE
         </div>
       </div>
 
       {/* Search & Filter Controls */}
-      <div className="bg-[#FFFFFF] border border-[#141513]/12 rounded-lg p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div className="bg-[#FFFFFF]/85 border border-[#141513]/20 p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-md">
-          <Search className="w-4 h-4 text-[#141513]/40 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#141513]/45 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Filter by short URL or destination..."
-            className="w-full pl-9 pr-3 py-2 bg-[#F7F8F4] border border-[#141513]/12 rounded-md text-sm focus:outline-none focus:border-[#141513]"
+            className="w-full pl-9 pr-3 py-2 bg-[#F5F6F0] border border-[#141513]/20 font-mono text-sm focus:outline-none focus:border-[#141513] focus:bg-[#FFFFFF]"
           />
         </div>
 
-        <div className="flex items-center gap-1.5 bg-[#F7F8F4] p-1 rounded-md border border-[#141513]/10">
+        <div className="flex items-center gap-1 bg-[#F5F6F0] p-1 border border-[#141513]/20">
           {(['all', 'custom', 'auto'] as const).map((tab) => (
             <button
               key={tab}
               type="button"
               onClick={() => setFilter(tab)}
-              className={`px-3 py-1.5 rounded-sm font-mono text-xs uppercase transition-colors ${
+              className={`px-3 py-1.5 font-mono text-xs uppercase transition-colors cursor-pointer ${
                 filter === tab
-                  ? 'bg-[#141513] text-[#F5F6F0]'
-                  : 'text-[#141513]/60 hover:text-[#141513]'
+                  ? 'bg-[#0E0F0D] text-[#C8FF2E] font-semibold'
+                  : 'text-[#141513]/65 hover:text-[#141513]'
               }`}
             >
               {tab}
@@ -85,11 +88,11 @@ export const LinksPage: React.FC = () => {
       </div>
 
       {/* Links Table */}
-      <div className="bg-[#FFFFFF] border border-[#141513]/12 rounded-lg overflow-hidden">
+      <div className="bg-[#FFFFFF]/85 border border-[#141513]/20 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[700px]">
             <thead>
-              <tr className="border-b border-[#141513]/10 bg-[#F7F8F4]/70 font-mono text-[11px] uppercase tracking-[0.12em] text-[#141513]/55">
+              <tr className="border-b border-[#141513]/15 bg-[#0E0F0D] font-mono text-[11px] uppercase tracking-[0.14em] text-[#F5F6F0]/75">
                 <th className="py-3.5 px-5 font-medium">Short URL</th>
                 <th className="py-3.5 px-5 font-medium">Original URL</th>
                 <th className="py-3.5 px-5 font-medium">Created</th>
@@ -97,7 +100,7 @@ export const LinksPage: React.FC = () => {
                 <th className="py-3.5 px-5 font-medium text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#141513]/10 text-sm">
+            <tbody className="divide-y divide-[#141513]/15 text-sm">
               {filtered.length === 0 ? (
                 <tr>
                   <td colSpan={5} className="py-12 text-center text-[#141513]/55 font-mono text-xs">
@@ -106,10 +109,10 @@ export const LinksPage: React.FC = () => {
                 </tr>
               ) : (
                 filtered.map((link) => (
-                  <tr key={link.id} className="hover:bg-[#F7F8F4]/60 transition-colors">
+                  <tr key={link.id} className="hover:bg-[#141513]/[0.025] transition-colors">
                     <td className="py-4 px-5 font-mono font-semibold text-[#141513]">
                       <div className="flex items-center gap-2">
-                        <span className="h-2 w-2 rounded-full bg-[#C8FF2E] ring-1 ring-[#141513]/25" />
+                        <span className="h-2 w-2 rounded-full bg-[#C8FF2E] ring-1 ring-[#141513]/30" />
                         <span>{link.shortUrl}</span>
                       </div>
                     </td>
@@ -119,7 +122,7 @@ export const LinksPage: React.FC = () => {
                     <td className="py-4 px-5 font-mono text-xs text-[#141513]/55">
                       {link.createdAt}
                     </td>
-                    <td className="py-4 px-5 font-mono text-xs font-medium text-[#141513] tabular-nums">
+                    <td className="py-4 px-5 font-mono text-xs font-semibold text-[#141513] tabular-nums">
                       {link.clicks.toLocaleString()}
                     </td>
                     <td className="py-4 px-5 text-right">
@@ -127,7 +130,8 @@ export const LinksPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleCopy(link.id, link.shortUrl)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#141513]/15 rounded-md font-mono text-xs hover:border-[#141513] transition-colors"
+                          data-cursor="COPY"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#141513]/20 font-mono text-xs hover:bg-[#141513] hover:text-[#C8FF2E] hover:border-[#141513] transition-colors cursor-pointer"
                         >
                           {copiedId === link.id ? (
                             <>
@@ -143,7 +147,7 @@ export const LinksPage: React.FC = () => {
                           type="button"
                           onClick={() => deleteLink(link.id)}
                           aria-label={`Delete ${link.shortUrl}`}
-                          className="p-1.5 border border-[#141513]/15 rounded-md text-[#141513]/55 hover:text-red-600 hover:border-red-300 transition-colors"
+                          className="p-1.5 border border-[#141513]/20 text-[#141513]/55 hover:bg-red-600 hover:text-white hover:border-red-600 transition-colors cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
