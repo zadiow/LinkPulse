@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState } from 'react';
+import { setSession as setStoreSession, clearSession as clearStoreSession } from '../store/sessionStore';
 
 export interface AuthUser {
   id: string;
@@ -70,8 +71,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(nextUser);
     if (nextUser) {
       localStorage.setItem(SESSION_KEY, JSON.stringify(nextUser));
+      setStoreSession({ user: nextUser, token: `mock_token_${nextUser.id}` });
     } else {
       localStorage.removeItem(SESSION_KEY);
+      clearStoreSession();
     }
   };
 

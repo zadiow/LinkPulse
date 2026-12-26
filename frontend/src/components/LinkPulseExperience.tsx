@@ -20,59 +20,62 @@ export const LinkPulseExperience: React.FC = () => {
 
       mm.add('(min-width: 1024px)', () => {
         const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 10%',
-            end: 'bottom bottom',
-            scrub: 0.5,
-            onUpdate: (self) => {
-              const pct = Math.round(self.progress * 100);
-              if (progressRef.current) {
-                progressRef.current.textContent = `${String(pct).padStart(3, '0')}%`;
-              }
-              const nextStage = pct < 34 ? 1 : pct < 68 ? 2 : 3;
-              if (nextStage !== lastStageRef.current) {
-                lastStageRef.current = nextStage;
-                setActiveStage(nextStage);
-              }
-            },
+          paused: true,
+          onUpdate: function () {
+            const pct = Math.round(this.progress() * 100);
+            if (progressRef.current) {
+              progressRef.current.textContent = `${String(pct).padStart(3, '0')}%`;
+            }
+            const nextStage = pct < 34 ? 1 : pct < 68 ? 2 : 3;
+            if (nextStage !== lastStageRef.current) {
+              lastStageRef.current = nextStage;
+              setActiveStage(nextStage);
+            }
           },
         });
 
         tl.fromTo(
           '.exp-long-url',
           { x: -60, opacity: 0.35 },
-          { x: 0, opacity: 1, duration: 0.35, ease: 'power2.out' }
+          { x: 0, opacity: 1, duration: 1.0, ease: 'power2.out' }
         )
           .fromTo(
             conduitLineRef.current,
             { strokeDashoffset: 600 },
-            { strokeDashoffset: 0, duration: 0.5, ease: 'none' },
-            0.1
+            { strokeDashoffset: 0, duration: 1.6, ease: 'power1.inOut' },
+            0.3
           )
           .fromTo(
             '.exp-core',
             { scale: 0.78, opacity: 0.4 },
-            { scale: 1.05, opacity: 1, duration: 0.4, ease: 'power2.inOut' },
-            0.25
+            { scale: 1.05, opacity: 1, duration: 1.2, ease: 'power2.inOut' },
+            0.75
           )
-          .to(
+          .fromTo(
             coreRingRef.current,
-            { strokeDashoffset: 0, duration: 0.5, ease: 'none' },
-            0.25
+            { strokeDashoffset: 553 },
+            { strokeDashoffset: 0, duration: 1.5, ease: 'power1.inOut' },
+            0.75
           )
           .fromTo(
             '.exp-short-url',
             { x: 70, opacity: 0, scale: 0.9 },
-            { x: 0, opacity: 1, scale: 1, duration: 0.4, ease: 'power3.out' },
-            0.55
+            { x: 0, opacity: 1, scale: 1, duration: 1.1, ease: 'power3.out' },
+            1.7
           )
           .fromTo(
             '.exp-telemetry-pill',
             { y: 20, opacity: 0 },
-            { y: 0, opacity: 1, stagger: 0.08, duration: 0.25 },
-            0.72
+            { y: 0, opacity: 1, stagger: 0.18, duration: 0.55, ease: 'power2.out' },
+            2.2
           );
+
+        ScrollTrigger.create({
+          trigger: sectionRef.current,
+          start: 'top 75%',
+          once: true,
+          onEnter: () => tl.play(),
+        });
       });
 
       mm.add('(max-width: 1023px)', () => {
@@ -101,9 +104,9 @@ export const LinkPulseExperience: React.FC = () => {
     <section
       id="about"
       ref={sectionRef}
-      className="relative bg-[#0E0F0D] text-[#F5F6F0] bg-arch-grid-dark lg:h-[190vh]"
+      className="relative bg-[#0E0F0D] text-[#F5F6F0] bg-arch-grid-dark"
     >
-      <div className="lg:sticky lg:top-0 lg:h-screen min-h-screen flex flex-col justify-between pt-20 pb-8 md:pt-24 md:pb-10 px-5 md:px-10 overflow-hidden">
+      <div className="min-h-screen flex flex-col justify-between pt-20 pb-8 md:pt-24 md:pb-10 px-5 md:px-10 overflow-hidden">
       {/* Top Editorial Bar */}
       <div className="mx-auto w-full max-w-[1440px] flex flex-wrap items-center justify-between gap-4 border-b border-[#F5F6F0]/12 pb-3.5">
         <div className="flex items-center gap-3">
@@ -127,7 +130,7 @@ export const LinkPulseExperience: React.FC = () => {
             <span className="text-[#C8FF2E]">living signal.</span>
           </h2>
           <p className="font-mono text-xs md:text-sm text-[#F5F6F0]/60 max-w-sm leading-relaxed">
-            Scroll to watch raw destination entropy pass through the LinkPulse edge core and emerge as trackable velocity.
+            Watch raw destination entropy pass through the LinkPulse edge core and emerge as trackable velocity.
           </p>
         </div>
 

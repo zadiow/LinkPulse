@@ -7,7 +7,21 @@
   --color-canvas: #F5F6F0;
   --color-ink: #141513;
   --color-pulse: #C8FF2E;
+  --color-pulse-hover: #b8ef1f;
   --color-obsidian: #0E0F0D;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #ECEEE5;
+  --color-border: rgba(20, 21, 19, 0.14);
+  --color-border-strong: rgba(20, 21, 19, 0.28);
+  --color-muted: rgba(20, 21, 19, 0.58);
+  --color-success: #166534;
+  --color-success-bg: #DCFCE7;
+  --color-warning: #92400E;
+  --color-warning-bg: #FEF3C7;
+  --color-danger: #B91C1C;
+  --color-danger-bg: #FEE2E2;
+  --color-info: #1E40AF;
+  --color-info-bg: #DBEAFE;
 }
 
 @layer base {
@@ -68,6 +82,31 @@
   animation: pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
+/* Hero "pulse." word hover animation */
+@keyframes hero-word-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 rgba(200, 255, 46, 0));
+  }
+  40% {
+    transform: scale(1.06);
+    
+  }
+}
+
+.hero-pulse-word {
+  display: inline-block;
+  transform-origin: center center;
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.18s ease;
+}
+
+.hero-pulse-word:hover {
+  animation: hero-word-pulse 0.7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 /* Infinite marquee */
 @keyframes marquee-scroll {
   0% {
@@ -98,4 +137,16 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #141513;
+}
+
+/* Respect user reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

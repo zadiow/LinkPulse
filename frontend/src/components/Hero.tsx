@@ -144,7 +144,10 @@ export const Hero: React.FC<HeroProps> = ({ ready }) => {
           <h1 className="hero-headline font-display text-[clamp(2.6rem,6vw,5.4rem)] font-extrabold leading-[0.94] tracking-[-0.04em] text-[#141513]">
             <SplitText text="Every link" mode="chars" />
             <br />
-            <SplitText text="has a pulse." mode="chars" />
+            <SplitText text="has a" mode="chars" className="mr-[0.26em]" />
+            <span className="hero-pulse-word cursor-pointer select-none">
+              <SplitText text="pulse." mode="chars" />
+            </span>
           </h1>
 
           <p className="hero-fade mt-4 md:mt-5 max-w-xl text-base md:text-lg leading-relaxed text-[#141513]/75 font-normal">
@@ -162,7 +165,7 @@ export const Hero: React.FC<HeroProps> = ({ ready }) => {
           >
             <span className="absolute inset-0 bg-[#C8FF2E] translate-y-full transition-transform duration-300 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-0" />
             <span className="relative z-10 flex items-center gap-2 transition-colors duration-300 group-hover:text-[#141513]">
-              Get Started Free
+              Get Started
               <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </span>
           </MagneticButton>
@@ -181,8 +184,6 @@ export const Hero: React.FC<HeroProps> = ({ ready }) => {
         {/* Bottom Live Telemetry Strip */}
         <div className="hero-fade mt-8 md:mt-10 pt-4 border-t border-[#141513]/12 grid grid-cols-2 md:grid-cols-4 gap-5">
           {[
-            { label: 'PULSE LATENCY', value: '11.4 ms' },
-            { label: 'LINKS ROUTED / DAY', value: '142.8 M' },
             { label: 'QR & ANALYTICS', value: 'INCLUDED FREE' },
             { label: 'ANALYTICS STREAM', value: 'REAL-TIME' },
           ].map((stat) => (

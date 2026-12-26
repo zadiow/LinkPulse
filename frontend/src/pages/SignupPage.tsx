@@ -70,7 +70,7 @@ export const SignupPage: React.FC = () => {
       return;
     }
 
-    navigate('/app/shortener', { replace: true });
+    navigate('/dashboard', { replace: true });
   };
 
   return (
@@ -94,13 +94,13 @@ export const SignupPage: React.FC = () => {
         className="mx-auto w-full max-w-lg my-10 bg-[#FFFFFF] border border-[#141513]/20 p-7 md:p-10 shadow-[0_24px_60px_rgba(20,21,19,0.06)]"
       >
         <div className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#141513]/50 mb-2">
-          REGISTRATION // FREE ACCOUNT
+          REGISTRATION 
         </div>
         <h1 className="font-display text-3xl font-bold tracking-tight">
           Create your account.
         </h1>
         <p className="text-sm text-[#141513]/65 mt-1.5">
-          Full access to shortening, QR codes, and analytics—completely free.
+          Full access to shortening, QR codes, and analytics.
         </p>
 
         {errors.form && (
@@ -251,8 +251,8 @@ export const SignupPage: React.FC = () => {
       </motion.div>
 
       <div className="mx-auto w-full max-w-[1440px] font-mono text-[11px] text-[#141513]/45 flex justify-between">
-        <span>LINKPULSE // FREE PLATFORM</span>
-        <span>NO CREDIT CARD REQUIRED</span>
+        <span>LINKPULSE</span>
+        
       </div>
     </div>
   );

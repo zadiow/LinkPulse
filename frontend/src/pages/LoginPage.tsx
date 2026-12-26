@@ -39,7 +39,7 @@ export const LoginPage: React.FC = () => {
       return;
     }
 
-    navigate('/app/shortener', { replace: true });
+    navigate('/dashboard', { replace: true });
   };
 
   return (
@@ -142,8 +142,8 @@ export const LoginPage: React.FC = () => {
       </motion.div>
 
       <div className="mx-auto w-full max-w-[1440px] font-mono text-[11px] text-[#141513]/45 flex justify-between">
-        <span>LINKPULSE // FREE PLATFORM</span>
-        <span>SESSION ADAPTER READY</span>
+        <span>LINKPULSE</span>
+        
       </div>
     </div>
   );

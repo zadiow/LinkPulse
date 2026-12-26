@@ -20,7 +20,7 @@ export const FooterSection: React.FC = () => {
               Give every link a <span className="text-[#C8FF2E]">pulse.</span>
             </h2>
             <p className="mt-4 text-base md:text-lg text-[#F5F6F0]/65 max-w-xl leading-relaxed">
-              Create your free LinkPulse account to shorten URLs, generate vector QR codes, and monitor real-time click analytics—with zero paywalls or limits.
+              Create your LinkPulse account to shorten URLs, generate vector QR codes, and monitor real-time click analytics—with zero paywalls or limits.
             </p>
           </div>
 
@@ -31,7 +31,7 @@ export const FooterSection: React.FC = () => {
               
               className="inline-flex items-center gap-2.5 bg-[#C8FF2E] text-[#141513] px-7 py-4 text-sm font-semibold hover:bg-[#d8ff66] transition-colors"
             >
-              <span>Create Free Account</span>
+              <span>Create Account</span>
               <ArrowUpRight className="w-4 h-4" />
             </MagneticButton>
 
