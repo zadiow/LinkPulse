@@ -1,0 +1,124 @@
+@startuml class-data-model
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+hide empty members
+
+class User {
+  +id : UUID
+  +email : String
+  +password_hash : String
+  +role : Role
+  +created_at : DateTime
+  --
+  +verifyPassword(plain : String) : Boolean
+  +ownsLink(link : ShortLink) : Boolean
+  +canManage(link : ShortLink) : Boolean
+}
+
+class ShortLink {
+  +id : BigInteger
+  +code : String
+  +original_url : String
+  +owner_id : UUID
+  +status : LinkStatus
+  +is_custom_alias : Boolean
+  +click_count : Integer
+  +created_at : DateTime
+  +updated_at : DateTime
+  +deleted_at : DateTime [0..1]
+  --
+  +isExpiredByDate(now : DateTime) : Boolean
+  +isQuotaReached() : Boolean
+  +resolveStatus(now : DateTime) : EffectiveStatus
+  +canRedirect(now : DateTime) : Boolean
+  +disable() : void
+  +enable() : void
+  +softDelete() : void
+}
+
+class ExpirationPolicy <<value object>> {
+  +expires_at : DateTime [0..1]
+  +max_clicks : Integer [0..1]
+  --
+  +hasDateLimit() : Boolean
+  +hasQuota() : Boolean
+  +evaluate(click_count : Integer, now : DateTime) : EffectiveStatus
+}
+
+class ClickEvent {
+  +id : BigInteger
+  +link_id : BigInteger
+  +clicked_at : DateTime
+  +ip_hash : String
+  +browser : String
+  +os : String
+  +device_type : DeviceType
+  +country_code : String
+  +city : String
+  +referrer : String
+  +geo_source : GeoSource
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum LinkStatus {
+  ACTIVE
+  DISABLED
+  DELETED
+}
+
+enum EffectiveStatus {
+  ACTIVE
+  EXPIRED_BY_DATE
+  QUOTA_REACHED
+  DISABLED
+  DELETED
+}
+
+enum DeviceType {
+  DESKTOP
+  MOBILE
+  TABLET
+  BOT
+  UNKNOWN
+}
+
+enum GeoSource {
+  API
+  LOCAL_DB
+  UNKNOWN
+}
+
+note left of User
+  UNIQUE INDEX on email
+end note
+
+note right of ShortLink
+  UNIQUE INDEX on code (redirect hot path)
+  INDEX on owner_id (FK)
+  PARTIAL INDEX on status = ACTIVE
+    AND deleted_at IS NULL
+  CHECK click_count >= 0
+    AND (max_clicks IS NULL OR max_clicks > 0)
+  code remains unique after soft delete
+end note
+
+note bottom of ClickEvent
+  INDEX on (link_id, clicked_at)
+  (time-series GROUP BY)
+  FK link_id ON DELETE CASCADE
+  Raw IP never stored, only ip_hash
+end note
+
+User "1" --> "0..*" ShortLink : owns
+User --> Role
+ShortLink "1" *-- "1" ExpirationPolicy : embedded
+ShortLink --> LinkStatus
+ShortLink ..> EffectiveStatus : resolves to
+ShortLink "1" --> "0..*" ClickEvent : generates
+ClickEvent --> DeviceType
+ClickEvent --> GeoSource
+@enduml

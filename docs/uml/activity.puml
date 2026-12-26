@@ -1,0 +1,97 @@
+@startuml activity
+title LinkPulse Activity Flows
+
+start
+split
+  -[hidden]->
+  partition "A. Short URL Creation (POST /links)" {
+    if (JWT valid and user authenticated?) then (no)
+      :401 Unauthorized;
+      stop
+    endif
+
+    if (URL well-formed?\nhttp/https only, length < 2048) then (no)
+      :422 Invalid URL;
+      stop
+    endif
+
+    if (Host is internal / private IP /\nlocalhost or on malicious blocklist?) then (yes)
+      :400 Malicious or forbidden URL;
+      stop
+    endif
+
+    if (Target host equals LinkPulse domain\nor short link chain forms a loop?) then (yes)
+      :400 Redirect loop detected;
+      stop
+    endif
+
+    if (Expiration policy valid?\nif set: expires_at in future\nAND max_clicks > 0) then (no)
+      :422 Invalid expiration policy;
+      stop
+    endif
+
+    if (Custom alias provided?) then (yes)
+      if (Alias matches regex Base62\n3-32 chars and not reserved word?) then (no)
+        :422 Invalid alias;
+        stop
+      endif
+      if (Alias already exists?) then (yes)
+        :409 Conflict: alias taken;
+        stop
+      endif
+    else (no)
+      repeat :Generate random Base62 code\n(7 chars via secrets module);
+        if (INSERT collides on UNIQUE index?) then (yes)
+          if (Retries < 5?) then (yes)
+            :Increment retry counter;
+          else (no)
+            :503 Code generation failed;
+            stop
+          endif
+        else (no)
+          break
+        endif
+      repeat while (retry)
+    endif
+
+    :Persist link with status ACTIVE;
+    :201 Created: short URL + QR;
+    stop
+  }
+split again
+  -[hidden]->
+  partition "B. Click / Redirection (GET /{code})" {
+    if (Link exists and not deleted?) then (no)
+      :404 Not Found;
+      stop
+    endif
+
+    if (Status is ACTIVE?) then (no)
+      :410 Gone;
+      stop
+    endif
+
+    if (expires_at set AND\nnow >= expires_at?) then (yes)
+      :Resolve effective status:\nEXPIRED_BY_DATE;
+      :410 Gone;
+      stop
+    endif
+
+    if (max_clicks set AND\nclick_count >= max_clicks?) then (yes)
+      :Resolve effective status:\nQUOTA_REACHED;
+      :410 Gone;
+      stop
+    endif
+
+    :Atomic increment click_count\nWHERE quota not exceeded;
+    if (Row updated?) then (no)
+      :410 Gone;
+      stop
+    endif
+
+    :Enqueue async click logging;
+    :302 Redirect to original_url;
+    stop
+  }
+end split
+@enduml

@@ -1,0 +1,58 @@
+@startuml sequence
+autonumber
+
+actor Visitor
+participant "Frontend / Router\n(Vercel rewrite)" as Router
+participant "FastAPI Backend\n(Routes -> Service)" as API
+database "PostgreSQL\n(Supabase)" as DB
+participant "Async Task\n(BackgroundTasks)" as BG
+participant "User-Agent Parser" as UA
+participant "ipwho.is API" as Geo
+
+Visitor -> Router : GET /{code}
+Router -> API : Forward GET /{code}
+API -> DB : SELECT link WHERE code = :code\nAND deleted_at IS NULL (unique index)
+DB --> API : row or empty
+
+alt Link not found
+  API --> Router : 404 Not Found
+  Router --> Visitor : 404 page
+else Link found
+  API -> API : link.resolveStatus(now)
+
+  alt Disabled OR expired by date OR quota reached
+    API --> Router : 410 Gone
+    Router --> Visitor : Clean 410 Gone page
+  else Status ACTIVE
+    API -> DB : UPDATE click_count = click_count + 1\nWHERE id = :id AND (max_clicks IS NULL OR click_count < max_clicks)\nRETURNING click_count
+
+    alt 0 rows updated (quota consumed by concurrent request)
+      DB --> API : 0 rows
+      API --> Router : 410 Gone
+      Router --> Visitor : Clean 410 Gone page
+    else 1 row updated
+      DB --> API : new click_count
+      API ->> BG : enqueue log_click(link_id, ip, user_agent, referrer)
+      API --> Router : 302 Found, Location: original_url
+      Router --> Visitor : 302 redirect (user is NOT blocked by analytics)
+
+      note over BG, Geo : Runs after the response has been sent
+      BG -> UA : parse(user_agent)
+      UA --> BG : browser, os, device_type
+
+      opt IP is public (not private or loopback)
+        BG -> Geo : GET /{ip} (timeout 800 ms)
+        alt Response within timeout
+          Geo --> BG : country_code, city
+        else Timeout or HTTP error
+          Geo x-- BG : no response
+          BG -> BG : fallback to local GeoIP DB or UNKNOWN
+        end
+      end
+
+      BG -> DB : INSERT click_event (link_id, clicked_at, ip_hash,\nbrowser, os, device_type, country_code, city, referrer, geo_source)
+      DB --> BG : OK
+    end
+  end
+end
+@enduml
